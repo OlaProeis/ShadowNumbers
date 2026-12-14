@@ -1,0 +1,163 @@
+{
+  "schema": "shadownumbers.tensor_geometries.v1",
+  "track": "B",
+  "coordinate_encoding": "exact rational or algebraic expressions (sympy-compatible strings)",
+  "delta_convention": "Delta(I) = (1/2) * perimeter(conv(I)); a collinear segment of length L has perimeter 2L so Delta(I) = L",
+  "wire_cost_reference": "w(I) = Delta(I) * log2(d_I); grids use bond dimension d_I = 2^n so the reference asymptotic scale is Delta(I) * n",
+  "geometries": [
+    {
+      "id": "k3-unit-equilateral",
+      "family": "K_3",
+      "name": "unit equilateral triangle",
+      "description": "Unit-side equilateral triangle. Half-perimeter is exactly 3/2, matching the 3n/2 wire-cost scale when d_I = 2^n.",
+      "points": [
+        {"label": "A", "x": "0", "y": "0"},
+        {"label": "B", "x": "1", "y": "0"},
+        {"label": "C", "x": "1/2", "y": "sqrt(3)/2"}
+      ],
+      "reference": {
+        "delta_I": "3/2",
+        "side_length": "1",
+        "asymptotic_wire_cost": "(3/2)*n",
+        "notes": "Unit equilateral: Delta(I) = 3/2 and w(I) = (3/2)*n for d_I = 2^n."
+      },
+      "test_grid": [
+        {"n": 1, "eps": "1/100", "q": 1},
+        {"n": 2, "eps": "1/100", "q": 2},
+        {"n": 2, "eps": "1/1000", "q": 4},
+        {"n": 4, "eps": "1/1024", "q": 8},
+        {"n": 8, "eps": "1/1000", "q": 4}
+      ]
+    },
+    {
+      "id": "acute-asymmetric-3-4-height2",
+      "family": "acute_asymmetric_triangle",
+      "name": "acute asymmetric triangle",
+      "description": "Scalene acute triangle with vertices (0,0), (4,0), (1,2). All three angles are acute (all pairwise edge dots are positive) and all three side lengths differ.",
+      "points": [
+        {"label": "A", "x": "0", "y": "0"},
+        {"label": "B", "x": "4", "y": "0"},
+        {"label": "C", "x": "1", "y": "2"}
+      ],
+      "reference": {
+        "delta_I": "(4 + sqrt(5) + sqrt(13))/2",
+        "side_lengths": ["4", "sqrt(5)", "sqrt(13)"],
+        "angle_class": "acute",
+        "symmetry": "asymmetric",
+        "asymptotic_wire_cost": "Delta(I)*n",
+        "notes": "Sides AB=4, AC=sqrt(5), BC=sqrt(13). Cosines at A, B, and C are positive."
+      },
+      "test_grid": [
+        {"n": 1, "eps": "1/100", "q": 1},
+        {"n": 2, "eps": "1/100", "q": 2},
+        {"n": 3, "eps": "1/256", "q": 3},
+        {"n": 4, "eps": "1/1000", "q": 6},
+        {"n": 6, "eps": "1/1024", "q": 8}
+      ]
+    },
+    {
+      "id": "obtuse-asymmetric-4-sqrt2-sqrt10",
+      "family": "obtuse_asymmetric_triangle",
+      "name": "obtuse asymmetric triangle",
+      "description": "Scalene obtuse triangle with vertices (0,0), (4,0), (1,1). The angle at (1,1) is obtuse and all three side lengths differ.",
+      "points": [
+        {"label": "A", "x": "0", "y": "0"},
+        {"label": "B", "x": "4", "y": "0"},
+        {"label": "C", "x": "1", "y": "1"}
+      ],
+      "reference": {
+        "delta_I": "(4 + sqrt(2) + sqrt(10))/2",
+        "side_lengths": ["4", "sqrt(2)", "sqrt(10)"],
+        "angle_class": "obtuse",
+        "obtuse_at": "C",
+        "symmetry": "asymmetric",
+        "asymptotic_wire_cost": "Delta(I)*n",
+        "notes": "Sides AB=4, AC=sqrt(2), BC=sqrt(10). The dot product of vectors from C is -2."
+      },
+      "test_grid": [
+        {"n": 1, "eps": "1/50", "q": 1},
+        {"n": 2, "eps": "1/100", "q": 2},
+        {"n": 3, "eps": "1/128", "q": 5},
+        {"n": 4, "eps": "1/1000", "q": 4},
+        {"n": 5, "eps": "1/1024", "q": 8}
+      ]
+    },
+    {
+      "id": "k4-unit-square",
+      "family": "K_4",
+      "name": "unit square",
+      "description": "Unit square with side length 1. Perimeter is 4, so Delta(I) = 2.",
+      "points": [
+        {"label": "A", "x": "0", "y": "0"},
+        {"label": "B", "x": "1", "y": "0"},
+        {"label": "C", "x": "1", "y": "1"},
+        {"label": "D", "x": "0", "y": "1"}
+      ],
+      "reference": {
+        "delta_I": "2",
+        "side_length": "1",
+        "asymptotic_wire_cost": "2*n",
+        "notes": "Unit square: perimeter 4, Delta(I) = 2, w(I) = 2*n for d_I = 2^n."
+      },
+      "test_grid": [
+        {"n": 1, "eps": "1/100", "q": 1},
+        {"n": 2, "eps": "1/100", "q": 2},
+        {"n": 4, "eps": "1/256", "q": 4},
+        {"n": 4, "eps": "1/1000", "q": 8},
+        {"n": 8, "eps": "1/1024", "q": 10}
+      ]
+    },
+    {
+      "id": "regular-pentagon-unit-circumradius",
+      "family": "regular_pentagon",
+      "name": "regular pentagon",
+      "description": "Regular pentagon inscribed in the unit circle. Coordinates use exact values of cos(2*pi*k/5) and sin(2*pi*k/5).",
+      "points": [
+        {"label": "V0", "x": "1", "y": "0"},
+        {"label": "V1", "x": "(sqrt(5)-1)/4", "y": "sqrt(10+2*sqrt(5))/4"},
+        {"label": "V2", "x": "-(sqrt(5)+1)/4", "y": "sqrt(10-2*sqrt(5))/4"},
+        {"label": "V3", "x": "-(sqrt(5)+1)/4", "y": "-sqrt(10-2*sqrt(5))/4"},
+        {"label": "V4", "x": "(sqrt(5)-1)/4", "y": "-sqrt(10+2*sqrt(5))/4"}
+      ],
+      "reference": {
+        "delta_I": "(5/2)*sqrt((5-sqrt(5))/2)",
+        "circumradius": "1",
+        "side_length": "sqrt((5-sqrt(5))/2)",
+        "asymptotic_wire_cost": "Delta(I)*n",
+        "notes": "Side length is the chord 2*sin(pi/5) = sqrt((5-sqrt(5))/2). Delta(I) is half of five sides."
+      },
+      "test_grid": [
+        {"n": 1, "eps": "1/100", "q": 1},
+        {"n": 2, "eps": "1/100", "q": 2},
+        {"n": 3, "eps": "1/512", "q": 4},
+        {"n": 5, "eps": "1/1000", "q": 6},
+        {"n": 8, "eps": "1/1024", "q": 8}
+      ]
+    },
+    {
+      "id": "collinear-unit-segment",
+      "family": "collinear_degenerate",
+      "name": "collinear degenerate",
+      "description": "Three collinear points on the unit segment [0, 1] x {0}. The convex hull is a segment of length 1, so the degenerate perimeter is 2 and Delta(I) = 1.",
+      "points": [
+        {"label": "P0", "x": "0", "y": "0"},
+        {"label": "P1", "x": "1/2", "y": "0"},
+        {"label": "P2", "x": "1", "y": "0"}
+      ],
+      "reference": {
+        "delta_I": "1",
+        "segment_length": "1",
+        "degenerate": true,
+        "asymptotic_wire_cost": "1*n",
+        "notes": "Collinear degeneracy: conv is a segment, perimeter counts both directions, Delta(I) equals the segment length."
+      },
+      "test_grid": [
+        {"n": 1, "eps": "1/100", "q": 1},
+        {"n": 2, "eps": "1/64", "q": 2},
+        {"n": 2, "eps": "1/1000", "q": 4},
+        {"n": 4, "eps": "1/256", "q": 6},
+        {"n": 8, "eps": "1/1024", "q": 8}
+      ]
+    }
+  ]
+}

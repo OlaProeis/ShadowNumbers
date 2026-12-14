@@ -1,0 +1,72 @@
+{
+  "attempt": 3,
+  "constraints": {
+    "ast_clean": true,
+    "no_counterexample_violation": true,
+    "track_a_non_circular": true,
+    "track_a_symmetric": true,
+    "track_b_axioms_verified": true,
+    "track_b_error_bounds_exact": true
+  },
+  "counterexamples": [],
+  "diagnostics": {
+    "invariant_details": {
+      "falsification_probes": {
+        "track_a": 224,
+        "track_b": 32
+      },
+      "files_checked": [
+        "__init__.py",
+        "falsification.py",
+        "test_track_b_spectral_fast.py",
+        "track_a_shadow_functional.py",
+        "track_b_tensor_bound.py"
+      ]
+    },
+    "track_a": {
+      "counts": {
+        "famous_high_q": 240,
+        "holdout_adversarial": 348,
+        "parametric_families": 407,
+        "random_stratified": 126
+      },
+      "high_q_separation": 0.0,
+      "holdout_predictive_tightness": 0.0,
+      "holdout_spearman": -0.2502266881380054,
+      "median_famous": 290.9423076923077,
+      "median_random": 32587.381944444445,
+      "overfitting_gap": 0.10221383252987315,
+      "points": 0.0,
+      "train_spearman": -0.4546543531977517
+    },
+    "track_a_failures": [],
+    "track_b": {
+      "cases": 30,
+      "dyadic_approach": 1.0,
+      "mean_row_score": 0.5838148148148148,
+      "points": 29.19074074074074,
+      "wire_lower_bound_tightness": 1.0
+    },
+    "track_b_failures": [],
+    "violation_count": 0
+  },
+  "hypothesis": "Score holdout abc quality prediction and high-q separation against verified dyadic wire networks approaching Delta(I) log2(d).",
+  "is_best": false,
+  "n": 3,
+  "ok": true,
+  "parts": {
+    "counterexample_count": 0,
+    "dyadic_approach": 1.0,
+    "high_q_separation": 0.0,
+    "holdout_predictive_tightness": 0.0,
+    "overfitting_gap": 0.102214,
+    "track_a": 0.0,
+    "track_b": 29.190741,
+    "wire_lower_bound_tightness": 1.0
+  },
+  "score": 29.190741,
+  "strategy": "explore",
+  "tag": "phase-2",
+  "timestamp": "20261214T154505299252Z",
+  "valid": true
+}

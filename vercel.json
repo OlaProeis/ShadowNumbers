@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "fastapi",
+  "buildCommand": "python scripts/vercel_build.py",
+  "functions": {
+    "app.py": {
+      "excludeFiles": "{web/node_modules/**,web/dist/**,.venv/**,**/__pycache__/**,.pytest_cache/**}"
+    }
+  }
+}

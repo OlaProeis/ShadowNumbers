@@ -1,0 +1,104 @@
+# Pinned upstream research corpus — ShadowNumbers Phase 1
+# Fetched by shadow_math.corpus_sync (task 3); not downloaded in this task.
+
+version: 1
+
+sources:
+  - id: alpoge-statements-only-2026-12
+    track: A
+    kind: archive
+    artifact: statements_only.tar.gz
+    url: https://math.uwaterloo.ca/~mrubinst/alpoge_41_statements/statements_only.tar.gz
+    git_ref: null
+    description: >
+      Levent Alpöge's December 2026 release of 41 Lean 4 statement files only
+      (no proofs): abc/Vojta-style bounds, effective Mordell/Roth, Zilber–Pink,
+      ERH fragments, and related arithmetic-geometry statements tied to the
+      "absolute shtuki" research program.
+    epistemic_status: unverified-announcement
+    license_note: >
+      Upstream license not mirrored here; treat as research pre-release until
+      Alpöge publishes explicit terms. Cache locally under corpus/raw/ only for
+      private research use.
+
+  - id: rubinstein-alpoge-41-detective
+    track: A
+    kind: web-index
+    url: https://math.uwaterloo.ca/~mrubinst/alpoge_41_statements/
+    git_ref: null
+    description: >
+      Michael Rubinstein's descriptive notes and "detective report" indexing
+      Alpöge's 41 Lean statements: filenames, stated theorems, constant choices,
+      and cross-links to classical abc/Mordell context.
+    epistemic_status: verified
+    license_note: >
+      University of Waterloo faculty web page; respect site robots/terms.
+      Commentary is third-party synthesis, not a peer-reviewed proof source.
+
+  - id: openai-math-formalization-yaml
+    track: B
+    kind: git-file
+    repo: https://github.com/openai/math
+    path: lean/formalization.yaml
+    url: https://raw.githubusercontent.com/openai/math/main/lean/formalization.yaml
+    git_ref: main
+    description: >
+      Machine-readable catalog of Lean formalization scope in openai/math:
+      which theorems/lemmas are checked, sorry counts, and dependencies for
+      arithmetic tensor geometry and related tracks.
+    epistemic_status: verified
+    license_note: MIT License (per github.com/openai/math repository root).
+
+  - id: openai-math-lean-doc-382
+    track: B
+    kind: git-file
+    repo: https://github.com/openai/math
+    path: lean/docs/382.md
+    url: https://raw.githubusercontent.com/openai/math/main/lean/docs/382.md
+    git_ref: main
+    description: >
+      Internal Lean documentation page 382: formalization gaps, finite-n base
+      cases, and pointers from planar wire-cost lemmas to downstream conjectures.
+    epistemic_status: verified
+    license_note: MIT License (per github.com/openai/math repository root).
+
+  - id: openai-math-atg-preprint-readme
+    track: B
+    kind: git-file
+    repo: https://github.com/openai/math
+    path: preprints/Arithmetic-tensor-geometry-December-11-2026/README.md
+    url: https://raw.githubusercontent.com/openai/math/main/preprints/Arithmetic-tensor-geometry-December-11-2026/README.md
+    git_ref: main
+    description: >
+      README for the December 11, 2026 arithmetic tensor geometry preprint:
+      abstract, build instructions, and relation to Lean artifacts in-repo.
+    epistemic_status: unverified-announcement
+    license_note: MIT License for repo; preprint text may carry separate academic
+      redistribution norms—cite upstream README.
+
+  - id: openai-math-main-tex-metadata
+    track: B
+    kind: git-file
+    repo: https://github.com/openai/math
+    path: build/main.tex
+    url: https://raw.githubusercontent.com/openai/math/main/build/main.tex
+    git_ref: main
+    description: >
+      Master LaTeX entry for the openai/math paper build: title, authors,
+      date, and \\input graph used to extract bibliographic/metadata fields
+      into the local corpus index.
+    epistemic_status: verified
+    license_note: MIT License (per github.com/openai/math repository root).
+
+local_notes:
+  - id: track-a-primer
+    track: A
+    path: corpus/notes/track_a_primer.md
+    description: Curated structured primer for Track A (not fetched from network).
+    epistemic_status: mixed
+
+  - id: track-b-primer
+    track: B
+    path: corpus/notes/track_b_primer.md
+    description: Curated structured primer for Track B (not fetched from network).
+    epistemic_status: mixed

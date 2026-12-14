@@ -1,0 +1,188 @@
+{
+  "version": 1,
+  "sources_version": 1,
+  "mode": "offline",
+  "generated_at": "2026-12-14T14:38:34+00:00",
+  "entries": [
+    {
+      "id": "alpoge-statements-only-2026-12:source",
+      "source_id": "alpoge-statements-only-2026-12",
+      "track": "A",
+      "epistemic_status": "unverified-announcement",
+      "claim_standing": "unverified",
+      "record_type": "source",
+      "name": "alpoge-statements-only-2026-12",
+      "description": "Levent Alp\u00f6ge's December 2026 release of 41 Lean 4 statement files only (no proofs): abc/Vojta-style bounds, effective Mordell/Roth, Zilber\u2013Pink, ERH fragments, and related arithmetic-geometry statements tied to the \"absolute shtuki\" research program."
+    },
+    {
+      "id": "rubinstein-alpoge-41-detective:source",
+      "source_id": "rubinstein-alpoge-41-detective",
+      "track": "A",
+      "epistemic_status": "verified",
+      "claim_standing": "checked",
+      "record_type": "source",
+      "name": "rubinstein-alpoge-41-detective",
+      "description": "Michael Rubinstein's descriptive notes and \"detective report\" indexing Alp\u00f6ge's 41 Lean statements: filenames, stated theorems, constant choices, and cross-links to classical abc/Mordell context."
+    },
+    {
+      "id": "openai-math-formalization-yaml:source",
+      "source_id": "openai-math-formalization-yaml",
+      "track": "B",
+      "epistemic_status": "verified",
+      "claim_standing": "checked",
+      "record_type": "source",
+      "name": "openai-math-formalization-yaml",
+      "description": "Machine-readable catalog of Lean formalization scope in openai/math: which theorems/lemmas are checked, sorry counts, and dependencies for arithmetic tensor geometry and related tracks."
+    },
+    {
+      "id": "openai-math-lean-doc-382:source",
+      "source_id": "openai-math-lean-doc-382",
+      "track": "B",
+      "epistemic_status": "verified",
+      "claim_standing": "checked",
+      "record_type": "source",
+      "name": "openai-math-lean-doc-382",
+      "description": "Internal Lean documentation page 382: formalization gaps, finite-n base cases, and pointers from planar wire-cost lemmas to downstream conjectures."
+    },
+    {
+      "id": "openai-math-atg-preprint-readme:source",
+      "source_id": "openai-math-atg-preprint-readme",
+      "track": "B",
+      "epistemic_status": "unverified-announcement",
+      "claim_standing": "unverified",
+      "record_type": "source",
+      "name": "openai-math-atg-preprint-readme",
+      "description": "README for the December 11, 2026 arithmetic tensor geometry preprint: abstract, build instructions, and relation to Lean artifacts in-repo."
+    },
+    {
+      "id": "openai-math-main-tex-metadata:source",
+      "source_id": "openai-math-main-tex-metadata",
+      "track": "B",
+      "epistemic_status": "verified",
+      "claim_standing": "checked",
+      "record_type": "source",
+      "name": "openai-math-main-tex-metadata",
+      "description": "Master LaTeX entry for the openai/math paper build: title, authors, date, and \\\\input graph used to extract bibliographic/metadata fields into the local corpus index."
+    },
+    {
+      "id": "track-a-primer:primer",
+      "source_id": "track-a-primer",
+      "track": "A",
+      "epistemic_status": "mixed",
+      "claim_standing": "mixed",
+      "record_type": "primer",
+      "name": "track_a_primer.md",
+      "path": "corpus/notes/track_a_primer.md"
+    },
+    {
+      "id": "track-a-primer:section:0",
+      "source_id": "track-a-primer",
+      "track": "A",
+      "epistemic_status": "classical-theorem",
+      "claim_standing": "classical",
+      "record_type": "primer-section",
+      "name": "Ostrowski's theorem and the adelic product formula",
+      "path": "corpus/notes/track_a_primer.md"
+    },
+    {
+      "id": "track-a-primer:section:1",
+      "source_id": "track-a-primer",
+      "track": "A",
+      "epistemic_status": "speculative-analogy",
+      "claim_standing": "speculative",
+      "record_type": "primer-section",
+      "name": "Drinfeld shtukas over \\(\\mathbb{F}_q[t]\\) vs. missing Frobenius over \\(\\operatorname{Spec}(\\mathbb{Z})\\)",
+      "path": "corpus/notes/track_a_primer.md"
+    },
+    {
+      "id": "track-a-primer:section:2",
+      "source_id": "track-a-primer",
+      "track": "A",
+      "epistemic_status": "classical-theorem",
+      "claim_standing": "classical",
+      "record_type": "primer-section",
+      "name": "Mason\u2013Stothers and polynomial abc over \\(\\mathbb{Q}[t]\\) and \\(\\mathbb{F}_q[t]\\)",
+      "path": "corpus/notes/track_a_primer.md"
+    },
+    {
+      "id": "track-a-primer:section:3",
+      "source_id": "track-a-primer",
+      "track": "A",
+      "epistemic_status": "speculative-analogy",
+      "claim_standing": "speculative",
+      "record_type": "primer-section",
+      "name": "Pasten / Frenkel \"numbers as shadows\" analogy",
+      "path": "corpus/notes/track_a_primer.md"
+    },
+    {
+      "id": "track-a-primer:section:4",
+      "source_id": "track-a-primer",
+      "track": "A",
+      "epistemic_status": "verified",
+      "claim_standing": "checked",
+      "record_type": "primer-section",
+      "name": "Cross-reference to pinned upstream sources",
+      "path": "corpus/notes/track_a_primer.md"
+    },
+    {
+      "id": "track-b-primer:primer",
+      "source_id": "track-b-primer",
+      "track": "B",
+      "epistemic_status": "mixed",
+      "claim_standing": "mixed",
+      "record_type": "primer",
+      "name": "track_b_primer.md",
+      "path": "corpus/notes/track_b_primer.md"
+    },
+    {
+      "id": "track-b-primer:section:0",
+      "source_id": "track-b-primer",
+      "track": "B",
+      "epistemic_status": "verified",
+      "claim_standing": "checked",
+      "record_type": "primer-section",
+      "name": "Planar index placements",
+      "path": "corpus/notes/track_b_primer.md"
+    },
+    {
+      "id": "track-b-primer:section:1",
+      "source_id": "track-b-primer",
+      "track": "B",
+      "epistemic_status": "verified",
+      "claim_standing": "checked",
+      "record_type": "primer-section",
+      "name": "Convex-hull half-perimeter wire cost",
+      "path": "corpus/notes/track_b_primer.md"
+    },
+    {
+      "id": "track-b-primer:section:2",
+      "source_id": "track-b-primer",
+      "track": "B",
+      "epistemic_status": "unverified-announcement",
+      "claim_standing": "unverified",
+      "record_type": "primer-section",
+      "name": "The \\(3n/2 - o(n)\\) equilateral-triangle bound",
+      "path": "corpus/notes/track_b_primer.md"
+    },
+    {
+      "id": "track-b-primer:section:3",
+      "source_id": "track-b-primer",
+      "track": "B",
+      "epistemic_status": "verified",
+      "claim_standing": "checked",
+      "record_type": "primer-section",
+      "name": "Simultaneous Euclidean and \\(2\\)-adic error stability",
+      "path": "corpus/notes/track_b_primer.md"
+    },
+    {
+      "id": "track-b-primer:section:4",
+      "source_id": "track-b-primer",
+      "track": "B",
+      "epistemic_status": "verified",
+      "claim_standing": "checked",
+      "record_type": "primer-section",
+      "name": "Cross-reference to pinned upstream sources",
+      "path": "corpus/notes/track_b_primer.md"
+    }
+  ]
+}

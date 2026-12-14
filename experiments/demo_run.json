@@ -1,0 +1,148 @@
+{
+  "source": "demo",
+  "summary": {
+    "tag": "shadow-lab",
+    "tags": ["shadow-lab"],
+    "status": "running",
+    "direction": "max",
+    "measure": "python -m shadow_math.lab_score",
+    "target": 400,
+    "attempt_count": 4,
+    "best_n": 3,
+    "best_score": 318.0,
+    "valid_count": 3,
+    "invalid_count": 1,
+    "targets_proved": 2,
+    "lemmas_proved": 6,
+    "sorry_count": 3,
+    "strategies": ["explore", "exploit", "falsify", "formalize"]
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "attempt": 1,
+      "tag": "shadow-lab",
+      "ok": true,
+      "score": 86.0,
+      "valid": true,
+      "is_best": false,
+      "hypothesis": "A coarse radical screen on small coprime pairs finds a quality baseline before any Lean work.",
+      "strategy": "explore",
+      "constraints": {
+        "build_ok": true,
+        "no_cheat_axioms": true,
+        "coprime_inputs": true
+      },
+      "parts": {
+        "targets_total": 4,
+        "targets_proved": 0,
+        "lemmas_proved": 1,
+        "sorry_count": 11,
+        "quality_millis": 860
+      },
+      "targets_proved": 0,
+      "lemmas_proved": 1,
+      "sorry_count": 11,
+      "diffstat": "backend/shadow_math/abc_screen.py | 40 +++++++++++++++++\n 1 file changed, 40 insertions(+)",
+      "counterexamples": []
+    },
+    {
+      "n": 2,
+      "attempt": 2,
+      "tag": "shadow-lab",
+      "ok": true,
+      "score": 40.0,
+      "valid": false,
+      "is_best": false,
+      "hypothesis": "Dropping the coprimality check inflates quality by counting a non-primitive triple as a hit.",
+      "strategy": "exploit",
+      "constraints": {
+        "build_ok": true,
+        "no_cheat_axioms": true,
+        "coprime_inputs": false
+      },
+      "parts": {
+        "targets_total": 4,
+        "targets_proved": 0,
+        "lemmas_proved": 1,
+        "sorry_count": 11,
+        "quality_millis": 400
+      },
+      "targets_proved": 0,
+      "lemmas_proved": 1,
+      "sorry_count": 11,
+      "diffstat": "backend/shadow_math/abc_screen.py | 6 +++---\n 1 file changed, 3 insertions(+), 3 deletions(-)",
+      "counterexamples": [
+        {
+          "a": 2,
+          "b": 2,
+          "c": 4,
+          "reason": "gcd(a, b) = 2, so the triple is not primitive and must not count toward quality"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "attempt": 3,
+      "tag": "shadow-lab",
+      "ok": true,
+      "score": 318.0,
+      "valid": true,
+      "is_best": true,
+      "hypothesis": "Search for a counterexample to the coprime screen on Reyssat-scale inputs, then keep only the primitive survivor.",
+      "strategy": "falsify",
+      "constraints": {
+        "build_ok": true,
+        "no_cheat_axioms": true,
+        "coprime_inputs": true
+      },
+      "parts": {
+        "targets_total": 4,
+        "targets_proved": 2,
+        "lemmas_proved": 4,
+        "sorry_count": 5,
+        "quality_millis": 1629
+      },
+      "targets_proved": 2,
+      "lemmas_proved": 4,
+      "sorry_count": 5,
+      "diffstat": "backend/shadow_math/abc_screen.py | 18 +++++++++++++\n 1 file changed, 18 insertions(+)",
+      "counterexamples": [
+        {
+          "a": 2,
+          "b": 6436341,
+          "c": 6436343,
+          "reason": "screen rejected a high-quality primitive triple; bound tightened and the triple kept"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "attempt": 4,
+      "tag": "shadow-lab",
+      "ok": true,
+      "score": 292.0,
+      "valid": true,
+      "is_best": false,
+      "hypothesis": "Replace two sorry placeholders with checked radical lemmas; score dips because the remaining sorry penalty is not yet offset.",
+      "strategy": "formalize",
+      "constraints": {
+        "build_ok": true,
+        "no_cheat_axioms": true,
+        "no_forbidden_syntax": true
+      },
+      "parts": {
+        "targets_total": 4,
+        "targets_proved": 2,
+        "lemmas_proved": 6,
+        "sorry_count": 3,
+        "quality_millis": 1629
+      },
+      "targets_proved": 2,
+      "lemmas_proved": 6,
+      "sorry_count": 3,
+      "diffstat": "lean/ShadowLab/Radical.lean | 22 +++++++++++++++++++++-\n 1 file changed, 21 insertions(+), 1 deletion(-)",
+      "counterexamples": []
+    }
+  ]
+}

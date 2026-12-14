@@ -1,0 +1,24 @@
+# Secrets and local Cyclopsctl state
+.env
+cyclopsctl.toml
+.cyclopsctl/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node and frontend builds
+node_modules/
+web/dist/
+public/
+*.tsbuildinfo
+
+# Local tooling
+.vercel/
+.DS_Store
+Thumbs.db

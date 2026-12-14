@@ -1,0 +1,37 @@
+[project]
+name = "shadow-numbers"
+version = "0.1.0"
+description = "ShadowNumbers exact-arithmetic engine and research visualizer backend"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "pydantic>=2",
+    "sympy",
+    "numpy",
+    "httpx",
+    "pyyaml",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["backend"]
+
+[tool.pytest.ini_options]
+pythonpath = ["backend"]
+testpaths = ["backend"]
+addopts = "--doctest-modules"
+
+[tool.vercel]
+entrypoint = "app:app"
+
+[tool.vercel.scripts]
+build = "python scripts/vercel_build.py"
