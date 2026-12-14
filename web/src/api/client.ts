@@ -91,7 +91,7 @@ export interface PadicBall {
 
 export interface PadicPlace {
   prime: number;
-  valuation: number;
+  valuation: number | null;
   norm: string;
   nontrivial: boolean;
   digits: number[];
@@ -106,6 +106,7 @@ export interface ShadowsResponse {
   padic: PadicPlace[];
   product_exact: string;
   product_holds: boolean;
+  partial?: boolean;
 }
 
 export interface AbcResponse {
@@ -276,61 +277,77 @@ const OFFLINE_CORPUS: CorpusIndex = {
   ],
 };
 
-const OFFLINE_SHADOWS: ShadowsResponse = {
-  x: "12/35",
-  sign: 1,
-  depth: 6,
-  infinity_norm: "12/35",
-  padic: [
-    {
-      prime: 2,
-      valuation: 2,
-      norm: "1/4",
-      nontrivial: true,
-      digits: [1, 0, 0, 0, 0, 1],
-      balls: [
-        {
-          level: 0,
-          digit: 1,
-          power: 2,
-          residue: "1",
-          modulus: "2",
-          center: "4/1",
-          radius: "1/8",
-        },
-        {
-          level: 5,
-          digit: 1,
-          power: 7,
-          residue: "33",
-          modulus: "64",
-          center: "132/1",
-          radius: "1/256",
-        },
-      ],
-    },
-    {
-      prime: 3,
-      valuation: 1,
-      norm: "1/3",
-      nontrivial: true,
-      digits: [2, 1, 1, 0, 0, 2],
-      balls: [
-        {
-          level: 0,
-          digit: 2,
-          power: 1,
-          residue: "2",
-          modulus: "3",
-          center: "6/1",
-          radius: "1/9",
-        },
-      ],
-    },
-  ],
-  product_exact: "1/1",
-  product_holds: true,
-};
+export function primePower(n: bigint, p: bigint) {
+  if (p < 2n) throw new RangeError("A prime must be at least two");
+  if (n === 0n) return 0n;
+  let power = 1n;
+  while (n % p === 0n) {
+    power *= p;
+    n /= p;
+  }
+  return power;
+}
+
+// The offline explorer uses reduced fractions and just the four small primes.
+// Do not claim the full product if a remaining factor needs the server.
+function offlineShadows(numerator: number, denominator: number, depth: number): ShadowsResponse {
+  if (denominator === 0) throw new RangeError("Denominator must be nonzero");
+  const n = BigInt(numerator),
+    d = BigInt(denominator);
+  let top = BigInt(Math.abs(numerator)),
+    bottom = d;
+  const padic = [2, 3, 5, 7].map((prime) => {
+    const p = BigInt(prime);
+    const a = primePower(n, p) || 1n;
+    const b = primePower(d, p);
+    top /= a;
+    bottom /= b;
+    let unit = n / a;
+    const divisor = d / b;
+    let exponent = 0;
+    for (let k = a * b; k > 1n; k /= p) exponent++;
+    const valuation = a < b ? -exponent : exponent;
+    let residue = 0n,
+      modulus = 1n;
+    const balls = Array.from({ length: depth }, (_, level) => {
+      // Lift one digit at a time; divisor is a unit modulo p.
+      let digit = 0n;
+      while ((unit - digit * divisor) % p !== 0n) digit++;
+      unit = (unit - digit * divisor) / p;
+      residue += digit * modulus;
+      modulus *= p;
+      const power = valuation + level;
+      const radius = p ** BigInt(Math.abs(power + 1));
+      return {
+        level,
+        digit: Number(digit),
+        power,
+        residue: String(residue),
+        modulus: String(modulus),
+        center: `${residue * a}/${b}`,
+        radius: power < -1 ? `${radius}/1` : `1/${radius}`,
+      };
+    });
+    return {
+      prime,
+      valuation: n ? valuation : null,
+      norm: n ? `${b}/${a}` : "0/1",
+      nontrivial: valuation !== 0,
+      digits: balls.map((ball) => ball.digit),
+      balls,
+    };
+  });
+  return {
+    x: `${n}/${d}`,
+    sign: Math.sign(numerator),
+    depth,
+    infinity_norm: `${Math.abs(numerator)}/${d}`,
+    padic,
+    product_exact: `${top}/${bottom}`,
+    product_holds: top === bottom,
+    partial: n !== 0n && top !== bottom,
+  };
+}
 
 const OFFLINE_ABC: AbcResponse = {
   a: 2,
@@ -565,8 +582,8 @@ export function getShadows(params: {
   }
   return withFallback(
     () => fetchJson<ShadowsResponse>(`/shadows?${search}`),
-    OFFLINE_SHADOWS,
-  );
+    null,
+  ).then((body) => body ?? offlineShadows(params.numerator, params.denominator, params.depth ?? 6));
 }
 
 export function getAbc(params: { a: number; b: number }): Promise<AbcResponse> {

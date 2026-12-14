@@ -4,6 +4,7 @@
   "buildCommand": "python scripts/vercel_build.py",
   "functions": {
     "app.py": {
+      "includeFiles": "public/**",
       "excludeFiles": "{web/node_modules/**,web/dist/**,.venv/**,**/__pycache__/**,.pytest_cache/**}"
     }
   }

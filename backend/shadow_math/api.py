@@ -10,8 +10,7 @@ from fastapi import FastAPI, Query, Request
 from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, JSONResponse
-from fastapi.staticfiles import StaticFiles
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from shadow_math import __version__
@@ -305,21 +304,22 @@ def lab_attempts() -> dict[str, Any]:
     return {"source": lab["source"], "attempts": lab["attempts"]}
 
 
-# Vercel's build writes the Vite app to public/. Local uvicorn skips this when
-# that directory is absent, so the Vite dev server on port 5173 stays the UI.
-_STUDIO_DIR = Path(__file__).resolve().parents[2] / "public"
-_STUDIO_INDEX = _STUDIO_DIR / "index.html"
-_STUDIO_ASSETS = _STUDIO_DIR / "assets"
+def _project_root() -> Path:
+    """Repo root, whether this module was loaded from source or bytecode."""
+    start = Path(__file__).resolve()
+    for candidate in (start, *start.parents):
+        if (candidate / "pyproject.toml").is_file() and (candidate / "backend").is_dir():
+            return candidate
+    return Path.cwd()
 
-if _STUDIO_INDEX.is_file():
 
-    @app.get("/", include_in_schema=False)
-    def studio_index() -> FileResponse:
-        return FileResponse(_STUDIO_INDEX)
-
-    if _STUDIO_ASSETS.is_dir():
-        app.mount(
-            "/assets",
-            StaticFiles(directory=str(_STUDIO_ASSETS)),
-            name="studio-assets",
-        )
+# Vercel builds the Vite app into public/. Frontend routes are lower priority
+# than /api. check_dir is off so startup still works before that build exists.
+_studio = _project_root() / "public"
+if hasattr(app, "frontend"):
+    app.frontend(
+        "/",
+        directory=_studio,
+        fallback="index.html",
+        check_dir=False,
+    )
