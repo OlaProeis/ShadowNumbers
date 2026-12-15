@@ -2,6 +2,8 @@
 
 An interactive math studio and experimental research harness exploring the idea of **numbers as shadows** — how a single rational number casts coordinated "shadows" across the real number line and every prime \(p\) (\(p\)-adic ultrametric geometry), why that makes the polynomial `abc` theorem easy while integer `abc` remains famously open, and how simultaneous Euclidean + \(2\)-adic approximation connects to planar tensor-network geometry.
 
+Live demo: https://shadow-numbers-beta.vercel.app/
+
 > **Epistemic note:** This repository is an **educational visualizer, exact-arithmetic playground, and automated experiment harness**. It does **not** prove the `abc` conjecture or claim new mathematical theorems. Upstream research references and local notes carry explicit epistemic status badges (`verified`, `classical-theorem`, `unverified-announcement`, `speculative-analogy`).
 
 ---
